@@ -427,3 +427,11 @@ class WithActionsPage:
         self.page.get_by_role("button", name="Actions").click()
         self.page.get_by_text("Supprimer l'événement", exact=True).click()
         self.page.get_by_test_id("submit-delete-modal").click()
+
+
+class WithTreeSelectPage:
+    def treeselect_pick_option_from_search(self, element, query, label):
+        element.locator(".fr-nav").click()
+        element.locator("#search-input").fill(query)
+        element.get_by_text(label, exact=True).click()
+        self.page.keyboard.press("Escape")

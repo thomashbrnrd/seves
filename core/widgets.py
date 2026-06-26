@@ -6,6 +6,7 @@ import typing
 
 from django.forms import Media, widgets
 from django.utils.choices import BaseChoiceIterator, normalize_choices
+from django.utils.functional import Promise
 
 from core.form_mixins import js_module
 
@@ -156,8 +157,9 @@ class TreeselectCheckbox(widgets.ChoiceWidget):
 
     @choices.setter
     def choices(self, value):
-        if not self._choices:
-            self._choices = normalize_choices(value)
+        # We don't want to forcibly evaluate BaseChoiceIterator here
+        if not isinstance(self._choices, (BaseChoiceIterator, Promise, bytes, str)) and not self._choices:
+            self._choices = value
 
     @property
     def media(self):
