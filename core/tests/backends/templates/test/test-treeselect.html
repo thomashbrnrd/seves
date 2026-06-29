@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% load dsfr_tags %}
+
+{% block content %}
+    <div class='fr-container fr-py-4v'>
+        <div class='fr-grid-row fr-grid-row--center'>
+            <div class='fr-col-12 fr-col-sm-6'>
+                {% for field in form %}
+                    <div data-testid="{{ field.name }}">
+                        {% dsfr_form_field field %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -9,7 +9,7 @@ from core.widgets import TreeselectGroup, TreeselectItem
 
 class TestChoices(GroupedChoicesMixin, TextChoices):
     AKITA_AMERICAIN = auto(), "Chiens > Akita > Akita américain"
-    AKITA_AMERIICAIN = auto(), "Chiens > Akita > Akita inu"
+    AKITA_INU = auto(), "Chiens > Akita > Akita inu"
     AKITA = auto(), "Chiens > Akita"
     BERGER_ALLEMAND = auto(), "Chiens > Berger > Berger allemand"
     BERGER_AUSTRALIEN = auto(), "Chiens > Berger > Berger australien"
@@ -40,7 +40,7 @@ def test_treeselect_groups():
                             html_name_prefix=None,
                         ),
                         TreeselectItem(
-                            value="AKITA_AMERIICAIN",
+                            value="AKITA_INU",
                             label="Akita inu",
                             categorised_label="Chiens > Akita > Akita inu",
                             html_name_prefix=None,
